@@ -6,8 +6,30 @@
   <meta name="theme-color" content="#111c2d"><title>ShopDesk Academy</title>
   <link rel="icon" href="./assets/shopdesk-cat.png" type="image/png"><link rel="stylesheet" href="./css/academy.css"><link rel="stylesheet" href="./css/midnight.css"><link rel="stylesheet" href="./css/shopdesk-themes.css"><link rel="stylesheet" href="./css/shopdesk.css"><link rel="stylesheet" href="./css/learning.css">
 </head>
-<body>
-  <div id="loading" role="status"><div class="loading-track"><span></span><img src="./assets/shopdesk-cat.png" alt="" width="164" height="164" fetchpriority="high"></div><h1>ShopDesk Academy</h1><p id="loading-text"></p></div>
+<body data-academy-theme="midnight">
+  <script>
+    try {
+      if (localStorage.getItem('shopdesk-academy:appearance') === 'light') {
+        document.body.dataset.academyTheme = 'light';
+      }
+    } catch {}
+  </script>
+  <div id="loading" role="status">
+    <div class="loading-scene" aria-hidden="true">
+      <div class="loading-orbit"></div>
+      <div class="loading-moon">
+        <img src="./assets/shopdesk-cat.png" alt="" width="208" height="208" fetchpriority="high">
+      </div>
+      <div class="loading-orbit orbit-front"></div>
+      <div class="loading-icons"></div>
+      <i class="loading-star"></i>
+      <i class="loading-star"></i>
+      <i class="loading-star"></i>
+    </div>
+    <h1>ShopDesk <span>Academy</span></h1>
+    <div class="loading-track" aria-hidden="true"></div>
+    <p id="loading-text">CAT is preparing ShopDesk Academy.</p>
+  </div>
   <a class="skip" href="#main" data-i18n="Skip to content"></a>
   <header class="academy-header"><a class="brand" href="#home"><img src="./assets/shopdesk-cat.png" alt="" width="38" height="38"><span>ShopDesk <strong>Academy</strong><small>v5.0.0</small></span></a><button id="academy-menu" aria-controls="top-nav" aria-expanded="false"><span aria-hidden="true">☰</span><span id="current-section"></span></button><nav aria-label="Academy" id="top-nav"></nav><label class="language"><span aria-hidden="true">◎</span><select id="language" aria-label="Language"><option value="en">English</option><option value="ta">தமிழ்</option><option value="ml">മലയാളം</option><option value="te">తెలుగు</option><option value="hi">हिन्दी</option></select></label></header>
   <main id="main">
