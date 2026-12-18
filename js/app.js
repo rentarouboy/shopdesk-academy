@@ -1,5 +1,6 @@
 import {matchingItems,groupedItems,categoryGrid,categoryContents} from './library.js';
 import {academyHome} from './academy-ui.js';
+import {icons} from '../data/icons.js';
 import {t,html,loadTranslations,setLanguage,getLanguage} from './i18n.js';
 import {questions,featureLabel} from '../data/questions/catalog.js';
 import {lessons} from '../data/lessons/catalog.js';
@@ -273,5 +274,27 @@ el('simulator').addEventListener('scroll',refreshGeometry,true);window.addEventL
 window.visualViewport?.addEventListener('resize',()=>{refreshGeometry();const focused=document.activeElement;if(focused?.matches('.sd-dialog input,.sd-dialog select,.sd-dialog textarea'))revealTarget(focused);});window.visualViewport?.addEventListener('scroll',refreshGeometry);
 new ResizeObserver(refreshGeometry).observe(el('guide'));
 compact.addEventListener('change',()=>{if(!ready)return;academyMenu(false);renderPractice(true);});
-try{await loadTranslations();try{document.body.dataset.academyTheme=browserStorage?.getItem('shopdesk-academy:appearance')??'midnight';}catch{}ready=true;el('loading-text').textContent=t('CAT is preparing ShopDesk Academy.');navigate();await el('loading').querySelector('img').decode().catch(()=>{});await new Promise(resolve=>setTimeout(resolve,650));el('loading').classList.add('loaded');setTimeout(()=>el('loading').remove(),450);}
-catch(error){el('loading').innerHTML='<h1>ShopDesk Academy</h1><p>Could not load the learning workspace. Please reload the page.</p>';console.error(error);}
+const loading = el('loading');
+try {
+ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+ loading.querySelector('.loading-icons').innerHTML = [icons.Store, icons.BarChart3, icons.ShoppingCart]
+  .map(icon => `<span>${icon}</span>`).join('');
+ const mascot = loading.querySelector('img');
+ const decoded = mascot.decode().catch(() => { mascot.hidden = true; });
+ await loadTranslations();
+ el('loading-text').textContent = t('CAT is preparing ShopDesk Academy.');
+ ready = true;
+ navigate();
+ await decoded;
+ // Count startup work toward the intro so slow loads never wait an extra beat.
+ const remaining = 780 - performance.now();
+ if (!reducedMotion && remaining > 0) {
+  await new Promise(resolve => setTimeout(resolve, remaining));
+ }
+ loading.classList.add('loaded');
+ if (reducedMotion) loading.remove();
+ else setTimeout(() => loading.remove(), 480);
+} catch (error) {
+ loading.innerHTML = '<h1>ShopDesk <span>Academy</span></h1><p>Could not load the learning workspace. Please reload the page.</p>';
+ console.error(error);
+}

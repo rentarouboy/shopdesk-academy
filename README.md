@@ -78,7 +78,7 @@ Every one of the 78 questions and 29 lessons is exercised in all five languages 
 
 ## Source alignment
 
-Only end-user interface labels and behavior were inspected. The Academy implementation was written separately. The cat artwork is the exact image supplied by the user, reused in the loader, Home practice buddy, header, Explore help card, optional shop profile, and favicon. The loader displays one full cat moving along the progress bar and respects reduced-motion preferences. Existing completion and feedback visuals use their original checkmark and stars. The simulator follows the source's five-language set, settings sections, ten appearance themes, customer contact fields, credit workflows, supplier-per-order organization, and cumulative received-stock rules.
+Only end-user interface labels and behavior were inspected. The Academy implementation was written separately. The cat artwork is the exact image supplied by the user, reused in the loader, Home practice buddy, header, Explore help card, optional shop profile, and favicon. The loading screen surrounds the cat with a glowing orbit and ShopDesk icons, uses the saved Academy appearance, and respects reduced-motion preferences. Existing completion and feedback visuals use their original checkmark and stars. The simulator follows the source's five-language set, settings sections, ten appearance themes, customer contact fields, credit workflows, supplier-per-order organization, and cumulative received-stock rules.
 
 `saveOrder` applies `received total - previously applied total`, validates payments, and prevents removal of received product lines. Sample invoices retain current stock. Source application files were not modified or included in this repository.
 
